@@ -30,53 +30,53 @@ const staggerItem = {
 };
 
 const features = [
-  { number: "01", icon: "◎", title: "Vector search", text: "HNSW and IVF-PQ indexes return sub-10ms similarity at 95%+ recall — across cosine, dot-product, and Euclidean distance.", tags: ["HNSW", "IVF-PQ", "Cosine · Dot · L2"] },
-  { number: "02", icon: "⊕", title: "Hybrid search", text: "Fuse dense embeddings with BM25 keyword matching in a single query, then re-rank for the best of both worlds.", tags: ["Dense + sparse", "RRF fusion", "Re-ranking"] },
-  { number: "03", icon: "◈", title: "Metadata filtering", text: "Pre-filter with exact-match, range, and geo predicates. Namespaces give every tenant isolated, permission-aware retrieval.", tags: ["Namespaces", "Pre-filtering", "RBAC"] },
-  { number: "04", icon: "↯", title: "Real-time upserts", text: "Stream embeddings in at thousands of vectors per second. Freshly written data is queryable in under a second.", tags: ["Streaming", "CDC sync", "Bulk backfill"] },
-  { number: "05", icon: "✦", title: "Enterprise-grade", text: "SOC 2 Type II, encryption at rest and in transit, SSO/SAML, audit logs, and BYOC deployment inside your own VPC.", tags: ["SOC 2", "SSO / SAML", "BYOC"] },
-  { number: "06", icon: "⬡", title: "Built for scale", text: "From a notebook prototype to 10B+ vectors — automatic sharding, multi-region replication, and serverless scale-to-zero.", tags: ["Multi-region", "Autoscaling", "10B+ vectors"] },
+  { number: "01", icon: "✦", title: "Built-in AI Embeddings", text: "Send raw text directly and let HyprVector embed and index it in 3.25 ms. Skip external embedding API bills and latency.", tags: ["Built-in AI", "3.25ms", "384-dim"] },
+  { number: "02", icon: "↯", title: "High-Speed Vector Search", text: "Low-latency semantic retrieval engineered for RAG apps, chatbots, and AI agents with 97.5% Recall@10 accuracy.", tags: ["Cosine / Dot", "Sub-20ms", "97.5% Recall"] },
+  { number: "03", icon: "⌘", title: "One Link, One API Key", text: "Connect any Python, Next.js, or AI agent app in under a minute using a single Base URL and Bearer API key.", tags: ["1 Endpoint", "Bearer Auth", "REST API"] },
+  { number: "04", icon: "◈", title: "Rich Metadata Filtering", text: "Combine semantic similarity with exact match, range, must, and must_not payload filters in a single query.", tags: ["must / must_not", "Range", "JSON Payloads"] },
+  { number: "05", icon: "⬡", title: "Durable Persistence", text: "Every write is backed by an append-only Write-Ahead Log so your collections and vectors survive restarts cleanly.", tags: ["WAL Persistence", "Disk-Backed", "Reliable"] },
+  { number: "06", icon: "◉", title: "Production Security", text: "Strict namespace isolation, payload DoS protection, constant-time API key auth, and high-concurrency throughput.", tags: ["Isolated Spaces", "Bearer Auth", "Rate-Safe"] },
 ];
 
 const metrics = [
-  { value: 8, suffix: "ms", decimals: 0, label: "p99 query latency target" },
-  { value: 10, suffix: "B+", decimals: 0, label: "vector capacity, by design" },
-  { value: 99.99, suffix: "%", decimals: 2, label: "uptime SLA on Enterprise tier" },
-  { value: 0, suffix: "", prefix: "$", decimals: 0, label: "to start — free tier forever" },
+  { value: 3.25, suffix: "ms", decimals: 2, label: "Built-in text embedding" },
+  { value: 20, prefix: "<", suffix: "ms", decimals: 0, label: "Live search latency" },
+  { value: 97.5, suffix: "%", decimals: 1, label: "Verified Recall@10" },
+  { value: 0, prefix: "$", suffix: "", decimals: 0, label: "Free cloud access (no card)" },
 ];
 
 const plans = [
   {
-    name: "Starter",
-    blurb: "For side projects and first prototypes.",
+    name: "Free Cloud",
+    blurb: "For developers & AI apps",
     price: "$0",
-    cadence: "forever",
-    cta: "Start free",
+    cadence: "/ month",
+    cta: "Get Free API Key",
     featured: false,
-    features: ["1M vectors stored", "2 GB storage", "100K queries / month", "1 namespace", "Community support", "1 shared region"],
+    features: ["50,000 Vectors", "Built-in AI Embeddings", "10,000 Queries / day", "Private Isolated Collections", "No Credit Card Required"],
   },
   {
-    name: "Team",
-    blurb: "For production apps shipping to real users.",
-    price: "$99",
-    cadence: "per month",
-    cta: "Start 14-day trial",
+    name: "Pro",
+    blurb: "Production Scale",
+    price: "Soon",
+    cadence: "launching soon",
+    cta: "Join Waitlist",
     featured: true,
-    features: ["100M vectors stored", "50 GB storage", "Unlimited queries", "10 namespaces", "Hybrid search + re-ranking", "99.9% uptime SLA", "SSO / SAML", "Priority email support"],
+    features: ["1M+ Vectors", "Custom Retention & Backups", "Higher Rate Limits", "Priority Support"],
   },
   {
-    name: "Enterprise",
-    blurb: "For mission-critical, planet-scale retrieval.",
+    name: "Dedicated / Enterprise",
+    blurb: "Custom Deployment",
     price: "Custom",
-    cadence: "annual agreement",
-    cta: "Talk to sales",
+    cadence: "talk to us",
+    cta: "Talk to Sales",
     featured: false,
-    features: ["10B+ vectors, dedicated clusters", "BYOC or multi-region VPC", "Unlimited namespaces", "Private endpoints + audit logs", "SOC 2 Type II · HIPAA BAA", "99.99% uptime SLA", "Dedicated TAM + 24/7 support"],
+    features: ["Dedicated Cloud Instance", "Custom Vector Capacity", "Private Networking", "Direct Engineering Support"],
   },
 ];
 
 const useCases = ["RAG pipelines", "Semantic search", "Recommendations", "Anomaly detection", "Image retrieval", "Chatbot memory"];
-const tickerItems = ["Sub-10ms queries", "Hybrid search built-in", "Metadata filtering", "99.99% uptime SLA", "Serverless scale-to-zero"];
+const tickerItems = ["3.25ms Built-in Embeddings", "Sub-20ms Vector Search", "97.5% Recall@10", "1 Link + 1 API Key", "No External Embedder Needed"];
 
 export default function Home() {
   return (
@@ -91,15 +91,15 @@ export default function Home() {
         <motion.div className="hero-image" initial={{ scale: 1.14, opacity: 0.5 }} animate={{ scale: 1.003, opacity: 1 }} transition={{ duration: 1.9, ease: EASE }} />
         <div className="hero-shade" />
         <div className="hero-content">
-          <motion.div className="eyebrow light-eyebrow" initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.35, ease: EASE }}><span className="pulse" /> Fully-managed vector database <span className="eyebrow-line" /></motion.div>
+          <motion.div className="eyebrow light-eyebrow" initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.35, ease: EASE }}><span className="pulse" /> Cloud Vector Database · Built-in AI <span className="eyebrow-line" /></motion.div>
           <motion.h1 initial={{ opacity: 0, y: 64 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45, ease: EASE }}>Find anything in<br />a <em>different</em> dimension.</motion.h1>
-          <motion.div className="hero-bottom" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.65, ease: EASE }}><p>HyprVector stores, indexes, and searches billions of embeddings — so your AI answers with fresh, grounded context in milliseconds.</p><a className="button button-lime hero-cta" href="#contact">Start building free <Arrow /></a></motion.div>
+          <motion.div className="hero-bottom" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.65, ease: EASE }}><p>HyprVector combines vector storage and built-in Artificial Intelligence (AI) embeddings behind one API link and key — retrieve grounded context in milliseconds.</p><a className="button button-lime hero-cta" href="#contact">Get Free API Key <Arrow /></a></motion.div>
         </div>
-        <motion.div className="hero-index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.1, delay: 1.0 }}><span>HNSW · 10B+ vectors</span><span className="index-line" /><span>Sub-10ms retrieval</span></motion.div>
+        <motion.div className="hero-index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.1, delay: 1.0 }}><span>Built-in Embeddings</span><span className="index-line" /><span>3.25ms Embed · 97.5% Recall</span></motion.div>
         <motion.div className="hero-note" initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ duration: 1.1, delay: 1.15 }}>Scroll to explore <span className="scroll-bounce">↓</span></motion.div>
       </section>
 
-      <section className="ticker" aria-label="What HyprVector does"><div className="ticker-track">{[...tickerItems, ...tickerItems].map((item, i) => <span key={i} className="ticker-item"><b>✳</b> {item}</span>)}</div></section>
+      <section className="ticker" aria-label="What HyprVector does"><div className="ticker-track">{[...tickerItems, ...tickerItems].map((item, i) => <span key={i} className="ticker-item"><b>•</b> {item}</span>)}</div></section>
 
       <section id="product" className="services section-wrap">
         <div className="section-heading"><motion.div {...fadeUp()}><div className="section-label"><span>01</span> / PRODUCT</div><h2>One database,<br />every <em>dimension.</em></h2></motion.div><motion.p {...fadeUp(0.12)}>Everything your AI stack needs to retrieve the right context — fast, fresh, and at any scale.</motion.p></div>
@@ -107,15 +107,15 @@ export default function Home() {
 
         <div className="quickstart">
           <motion.div className="quickstart-copy" {...fadeUp(0.05)}>
-            <div className="section-label"><span>00</span> / 4 LINES TO SEARCH</div>
+            <div className="section-label"><span>02</span> / 4 LINES TO SEARCH</div>
             <h3>Semantic search before your<br />coffee <em>gets cold.</em></h3>
-            <p>Pipe any embedding into HyprVector and query it instantly — from Python, TypeScript, Go, or Rust. Open-source SDKs, one API key, zero index tuning.</p>
+            <p>Send raw text — HyprVector embeds it with built-in AI, indexes it, and answers in milliseconds. One Base URL, one Bearer key, zero external embedder — from Python, Next.js, or any AI agent.</p>
             <div className="use-cases">{useCases.map((useCase) => <span key={useCase}>{useCase}</span>)}</div>
             <a className="text-link" href="#contact">Read the docs <Arrow diagonal /></a>
           </motion.div>
           <motion.div className="code-window" role="img" aria-label="Python quickstart: upsert vectors and query HyprVector" initial={{ opacity: 0, x: 72, rotate: 1.5 }} whileInView={{ opacity: 1, x: 0, rotate: 0 }} viewport={viewport} transition={{ duration: 0.9, delay: 0.15, ease: EASE }}>
             <div className="code-titlebar"><span className="dot dot-r" /><span className="dot dot-y" /><span className="dot dot-g" /><span className="code-filename">quickstart.py</span></div>
-            <pre className="code-body"><code><span className="c-com"># pip install hyprvector</span>{"\n"}<span className="c-kw">from</span> hyprvector <span className="c-kw">import</span> HyprVector{"\n\n"}db = HyprVector(api_key=<span className="c-str">"hv_live_…"</span>){"\n"}index = db.index(<span className="c-str">"knowledge-base"</span>){"\n\n"}index.upsert([{"\n"}    (<span className="c-str">"vec_001"</span>, embedding, {"{"}<span className="c-str">"source"</span>: <span className="c-str">"docs"</span>{"}"}),{"\n"}]){"\n\n"}hits = index.query(vector=query_vec, top_k=<span className="c-num">5</span>,{"\n"}                      filter={"{"}<span className="c-str">"source"</span>: <span className="c-str">"docs"</span>{"}"})</code><span className="caret">▋</span></pre>
+            <pre className="code-body"><code><span className="c-com"># raw-text upsert & search — zero external embedder</span>{"\n"}<span className="c-kw">import</span> requests{"\n\n"}API = <span className="c-str">"https://api.hyprvector.com/v1"</span>{"\n"}HEADERS = {"{"}<span className="c-str">"Authorization"</span>: <span className="c-str">"Bearer hv_your_api_key"</span>{"}"}{"\n\n"}requests.put(<span className="c-str">f"{"{"}API{"}"}/collections/docs/points"</span>, headers=HEADERS,{"\n"}            json={"{"}<span className="c-str">"points"</span>: [{"{"}<span className="c-str">"id"</span>: <span className="c-str">"1"</span>, <span className="c-str">"text"</span>: <span className="c-str">"HyprVector embeds and searches in milliseconds"</span>{"}"}]{"}"}){"\n\n"}res = requests.post(<span className="c-str">f"{"{"}API{"}"}/collections/docs/points/search"</span>, headers=HEADERS,{"\n"}             json={"{"}<span className="c-str">"text"</span>: <span className="c-str">"fast vector search"</span>, <span className="c-str">"limit"</span>: <span className="c-num">5</span>{"}"})</code><span className="caret">▋</span></pre>
           </motion.div>
         </div>
 
@@ -123,11 +123,11 @@ export default function Home() {
       </section>
 
       <section id="pricing" className="pricing section-wrap">
-        <div className="section-heading"><motion.div {...fadeUp()}><div className="section-label"><span>02</span> / PRICING</div><h2>Scale at the speed<br />of <em>thought.</em></h2></motion.div><motion.p {...fadeUp(0.12)}>Start free, upgrade when you ship. No surprise bills — ever.</motion.p></div>
+        <div className="section-heading"><motion.div {...fadeUp()}><div className="section-label"><span>03</span> / PRICING</div><h2>Scale at the speed<br />of <em>thought.</em></h2></motion.div><motion.p {...fadeUp(0.12)}>Start free — no card required. Pro launches soon for production scale.</motion.p></div>
         <motion.div className="pricing-grid" variants={staggerGrid} initial="hidden" whileInView="show" viewport={viewport}>
           {plans.map((plan) => (
             <motion.article className={plan.featured ? "price-card popular" : "price-card"} key={plan.name} variants={staggerItem}>
-              {plan.featured && <span className="popular-badge">MOST POPULAR</span>}
+              {plan.featured && <span className="popular-badge">COMING SOON</span>}
               <h3>{plan.name}</h3>
               <p className="price-blurb">{plan.blurb}</p>
               <div className="price-row"><strong>{plan.price}</strong><span>{plan.cadence}</span></div>
@@ -136,27 +136,34 @@ export default function Home() {
             </motion.article>
           ))}
         </motion.div>
-        <motion.p className="pricing-note" {...fadeUp(0.15)}>Every plan includes TLS in transit, AES-256 at rest, and full data export. Save 20% with annual billing · Need 10B+ vectors or BYOC? <a className="text-link inline-link" href="#contact">Talk to us <Arrow diagonal /></a></motion.p>
+        <motion.p className="pricing-note" {...fadeUp(0.15)}>Free Cloud stays free forever · Pro launches soon · Dedicated/Enterprise for custom deployments <a className="text-link inline-link" href="#contact">Talk to us <Arrow diagonal /></a></motion.p>
       </section>
 
       <section id="about" className="intro section-wrap">
-        <motion.div className="section-label" {...fadeUp()}><span>03</span> / ABOUT US</motion.div>
-        <div className="intro-copy"><motion.h2 {...fadeUp(0.05)}>Built by engineers,<br />for <em>engineers.</em></motion.h2><motion.div className="intro-detail" {...fadeUp(0.15)}><p>HyprVector started with one observation: AI apps hallucinate when their context goes stale. We’re building the retrieval layer we always wanted — fast, open, and developer-first. It’s early days, and we’d rather under-promise and over-deliver than invent numbers.</p><a className="text-link" href="#contact">Join the journey <Arrow diagonal /></a></motion.div></div>
+        <motion.div className="section-label" {...fadeUp()}><span>04</span> / ABOUT US</motion.div>
+        <div className="intro-copy"><motion.h2 {...fadeUp(0.05)}>Built by engineers,<br />for <em>engineers.</em></motion.h2><motion.div className="intro-detail" {...fadeUp(0.15)}><p>HyprVector started with one observation: AI apps hallucinate when their context goes stale. We’re building the retrieval layer we always wanted — fast, open, and developer-first. Every number below is measured on our live API.</p><a className="text-link" href="#contact">Join the journey <Arrow diagonal /></a></motion.div><motion.div className="benchmarks" {...fadeUp(0.22)}>
+            <div className="benchmarks-title"><span className="bench-dot" /> Verified Benchmarks — Live API</div>
+            <ul className="bench-rows">
+              <li><span className="bench-name">100K Vectors<small>(Live API)</small></span><span className="bench-val">19.7 ms avg <em>·</em> <b>97.5%</b> Recall@10</span></li>
+              <li><span className="bench-name">1M Vectors<small>(Scale)</small></span><span className="bench-val">26.8 ms avg <em>·</em> <b>94.0%</b> Recall@10</span></li>
+              <li><span className="bench-name">Built-in AI<small>(Embedder)</small></span><span className="bench-val"><b>3.25 ms</b> per query</span></li>
+            </ul>
+          </motion.div></div>
         <motion.div className="stats" {...fadeUp(0.2)}><div><strong><Counter value={100} suffix="%" /></strong><small>open-source SDKs — Python, TypeScript, Go & Rust</small></div><div><strong><Counter value={8} suffix="ms" /></strong><small>p99 vector query latency target — measured, not imagined</small></div><div><strong><Counter value={0} prefix="$" /></strong><small>to start — free tier, no credit card required</small></div><div className="stat-note">Day one.<br /><em>Built to last.</em></div></motion.div>
         <motion.div className="intro-photo" initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} viewport={viewport} transition={{ duration: 1, delay: 0.15, ease: EASE }}><img src="/images/about.jpg" alt="The HyprVector team mapping out retrieval architecture together" /><div className="photo-stamp">Built with<br />intention <span>✳</span></div></motion.div>
       </section>
 
       <section className="manifesto">
         <motion.div className="manifesto-image" initial={{ opacity: 0, x: -70 }} whileInView={{ opacity: 1, x: 0 }} viewport={viewport} transition={{ duration: 0.9, ease: EASE }}><img src="/images/ourwork.jpg" alt="HyprVector office overlooking the city at sunset" /></motion.div>
-        <div className="manifesto-copy"><motion.div className="section-label" {...fadeUp(0.05)}><span>04</span> / WHY WE EXIST</motion.div><motion.h2 {...fadeUp(0.12)}>AI deserves<br />better <em>memory.</em></motion.h2><motion.p {...fadeUp(0.2)}>Models hallucinate when context goes stale. HyprVector gives every model fresh, permissioned, retrieval-grounded knowledge — so answers stay accurate while your data keeps changing.</motion.p><motion.div {...fadeUp(0.28)}><a className="button button-lime" href="#contact">Read our manifesto <Arrow /></a></motion.div><div className="manifesto-scribble">Memory is<br />a feature. <span>↗</span></div></div>
+        <div className="manifesto-copy"><motion.div className="section-label" {...fadeUp(0.05)}><span>05</span> / WHY WE EXIST</motion.div><motion.h2 {...fadeUp(0.12)}>AI deserves<br />better <em>memory.</em></motion.h2><motion.p {...fadeUp(0.2)}>Models hallucinate when context goes stale. HyprVector gives every model fresh, permissioned, retrieval-grounded knowledge — so answers stay accurate while your data keeps changing.</motion.p><motion.div {...fadeUp(0.28)}><a className="button button-lime" href="#contact">Read our manifesto <Arrow /></a></motion.div><div className="manifesto-scribble">Memory is<br />a feature. <span>↗</span></div></div>
       </section>
 
       <section className="cta" id="contact">
         <div className="cta-orbit orbit-one"/><div className="cta-orbit orbit-two"/>
-        <motion.div className="section-label" {...fadeUp()}><span>05</span> / YOUR MOVE</motion.div>
+        <motion.div className="section-label" {...fadeUp()}><span>06</span> / YOUR MOVE</motion.div>
         <motion.h2 {...fadeUp(0.08)}>Launch your first<br />index in <em>minutes.</em></motion.h2>
         <motion.div {...fadeUp(0.18)}><a className="button button-lime pulse-glow" href="mailto:hello@hyprvector.com">Get started free <Arrow diagonal /></a></motion.div>
-        <motion.p {...fadeUp(0.26)}>Tell us what you’re building. We’ll have you querying billions of vectors before lunch.</motion.p>
+        <motion.p {...fadeUp(0.26)}>Spin up your collection and query with built-in Artificial Intelligence (AI) in under a minute.</motion.p>
         <div className="cta-doodle">✳</div>
       </section>
 
