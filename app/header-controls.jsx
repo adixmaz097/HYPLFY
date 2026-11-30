@@ -5,11 +5,11 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import BrandWordmark from "./brand-wordmark";
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+function Arrow({ diagonal = false }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
 }
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const EASE = [0.16, 1, 0.3, 1];
 
 const listVariants = {
   hidden: {},
@@ -29,7 +29,7 @@ const mobileLinks = [
 export default function HeaderControls() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [devOpen, setDevOpen] = useState(false);
-  const devRef = useRef<HTMLDivElement>(null);
+  const devRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -42,10 +42,10 @@ export default function HeaderControls() {
   }, []);
 
   useEffect(() => {
-    const onDocClick = (event: MouseEvent) => {
-      if (devRef.current && !devRef.current.contains(event.target as Node)) setDevOpen(false);
+    const onDocClick = (event) => {
+      if (devRef.current && !devRef.current.contains(event.target)) setDevOpen(false);
     };
-    const onKey = (event: KeyboardEvent) => {
+    const onKey = (event) => {
       if (event.key === "Escape") {
         setDevOpen(false);
         setMenuOpen(false);

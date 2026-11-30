@@ -1,16 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { motion, MotionConfig, type Variants } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import HeaderControls from "./header-controls";
 import BrandWordmark from "./brand-wordmark";
 import { Counter } from "./motion";
 
-const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
+const Arrow = ({ diagonal = false }) => <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
 const Check = () => <span aria-hidden="true" className="check">✓</span>;
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const viewport = { once: true, margin: "-80px" } as const;
+const EASE = [0.16, 1, 0.3, 1];
+const viewport = { once: true, margin: "-80px" };
 
 const fadeUp = (delay = 0, y = 36) => ({
   initial: { opacity: 0, y },
@@ -19,12 +19,12 @@ const fadeUp = (delay = 0, y = 36) => ({
   transition: { duration: 0.75, delay, ease: EASE },
 });
 
-const staggerGrid: Variants = {
+const staggerGrid = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
 };
 
-const staggerItem: Variants = {
+const staggerItem = {
   hidden: { opacity: 0, y: 44 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
@@ -38,7 +38,7 @@ const features = [
   { number: "06", icon: "⬡", title: "Built for scale", text: "From a notebook prototype to 10B+ vectors — automatic sharding, multi-region replication, and serverless scale-to-zero.", tags: ["Multi-region", "Autoscaling", "10B+ vectors"] },
 ];
 
-const metrics: { value: number; suffix: string; decimals: number; label: string; prefix?: string }[] = [
+const metrics = [
   { value: 8, suffix: "ms", decimals: 0, label: "p99 query latency target" },
   { value: 10, suffix: "B+", decimals: 0, label: "vector capacity, by design" },
   { value: 99.99, suffix: "%", decimals: 2, label: "uptime SLA on Enterprise tier" },
